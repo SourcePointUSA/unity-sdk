@@ -172,6 +172,11 @@ Consent callbacks allow you to track progress and receive updates of user intera
 | `IOnConsentUIFinished` | Triggered when user interaction with web view UI is done and view is about to disappear                                  |
 | `IOnConsentReady`      | Triggered when server successfully reacted to user's consent, provides you `SpConsent` object with consent info          |
 
+For Android consent callback deserialization failures, `OnConsentError(Exception exception)` receives
+`exception.Data["spCode"]` set to `unity_android_callback_deserialization_failed`.
+`exception.Data["callback"]` identifies `onConsentReady` or `onSpFinished`, and
+`exception.InnerException` contains the original JSON parsing error.
+
 # Custom Action, OnConsentAction
 
 `IOnConsentAction` is triggered when the user takes an action in the first layer message or privacy manager, and provides you an instance of `SpAction` which contains:

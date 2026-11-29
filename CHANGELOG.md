@@ -7,7 +7,7 @@
 - Publish the normal fresh-export/`pod install` upgrade path and custom Podfile conflict behavior in `README.md`.
 
 # 3.3.0-beta-1
-* Update Android CMP to `7.15.14`, which resolves `mobile-core:0.1.17` and Ktor `3.2.2`; the public Unity API is unchanged.
+* Update Android CMP to `7.15.13`, which depends on Mobile Core `0.1.16` and Ktor 3. The public Unity API is unchanged.
 
 # 3.2.0
 * [DIA-5501](https://sourcepoint.atlassian.net/browse/DIA-5501) Update consent classes according to native SDK class structure. Several things were made nullable.
