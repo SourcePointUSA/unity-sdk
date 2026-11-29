@@ -1,3 +1,7 @@
+# 3.4.1
+* [DIA-6540](https://sourcepoint.atlassian.net/browse/DIA-6540) Fix Android GDPR consent callbacks when `hasConsentData` is null. Null and omitted values default to `false`, and explicit boolean values are preserved.
+* Report Android consent callback deserialization failures with the Unity wrapper error code `unity_android_callback_deserialization_failed`, the callback name, and the original JSON exception.
+
 # 3.4.0
 * Declare iOS `ConsentViewController 7.12.11` with transitive `SPMobileCore 0.1.17`, paired with Android CMP `7.15.14`.
 * Preserve the shared public Unity C# API. Unity 6.5 (`6000.5.10f1`) exports the sample with an iOS `15.0` deployment target.
@@ -7,7 +11,7 @@
 - Publish the normal fresh-export/`pod install` upgrade path and custom Podfile conflict behavior in `README.md`.
 
 # 3.3.0-beta-1
-* Update Android CMP to `7.15.14`, which resolves `mobile-core:0.1.17` and Ktor `3.2.2`; the public Unity API is unchanged.
+* Update Android CMP to `7.15.13`, which depends on Mobile Core `0.1.16` and Ktor 3. The public Unity API is unchanged.
 
 # 3.2.0
 * [DIA-5501](https://sourcepoint.atlassian.net/browse/DIA-5501) Update consent classes according to native SDK class structure. Several things were made nullable.

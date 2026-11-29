@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using Newtonsoft.Json;
 
 namespace ConsentManagementProvider.Json
 {
@@ -17,6 +17,7 @@ namespace ConsentManagementProvider.Json
         public object? rejectedVendors;
         public object? rejectedCategories;
 #nullable disable
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         public bool hasConsentData;
     }
 }

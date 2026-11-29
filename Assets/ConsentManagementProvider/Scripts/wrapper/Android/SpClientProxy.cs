@@ -1,6 +1,8 @@
 ﻿using System;
 using ConsentManagementProvider.Json;
+using ConsentManagementProvider.EventHandlerInterface;
 using ConsentManagementProvider.Observer;
+using Newtonsoft.Json;
 using UnityEngine;
 
 namespace ConsentManagementProvider.Android
@@ -9,6 +11,7 @@ namespace ConsentManagementProvider.Android
     {
         static readonly string NativeJavaInterfaceName = "com.sourcepoint.cmplibrary.UnitySpClient";
         static readonly string SpConsentsJsonBridgeName = "com.sourcepoint.unity.SpConsentsJsonBridge";
+        private const string CallbackDeserializationErrorCode = "unity_android_callback_deserialization_failed";
         internal SpConsents _spConsents = null;
         private Func<AndroidJavaObject, string> spConsentsJsonConverter = ConvertSpConsentsToJson;
         
@@ -64,19 +67,7 @@ namespace ConsentManagementProvider.Android
         {
             CmpDebugUtil.Log("I've reached the C# onConsentReady with json string: " + spConsents);
 
-            BroadcastEventDispatcher.Execute(() =>
-            {
-                try
-                {
-                    SpConsents consents = JsonUnwrapperAndroid.UnwrapSpConsents(spConsents);
-                    _spConsents = consents;
-                    ConsentMessenger.Broadcast<IOnConsentReady>(consents);
-                }
-                catch (Exception e)
-                {
-                    ConsentMessenger.Broadcast<IOnConsentError>(e);
-                }
-            });
+            DispatchConsent<IOnConsentReady>(spConsents, nameof(onConsentReady));
         }
         
         /**
@@ -88,13 +79,24 @@ namespace ConsentManagementProvider.Android
             CmpDebugUtil.LogWarning($"I've reached the C# onSpFinished with JSON spConsents={spConsents}");
             Console.WriteLine($"spConsents= `{spConsents}");
 
+            DispatchConsent<IOnConsentSpFinished>(spConsents, nameof(onSpFinished));
+        }
+
+        private void DispatchConsent<T>(string json, string callback) where T : IConsentEventHandler
+        {
             BroadcastEventDispatcher.Execute(() =>
             {
                 try
                 {
-                    SpConsents consents = JsonUnwrapperAndroid.UnwrapSpConsents(spConsents);
+                    SpConsents consents = JsonUnwrapperAndroid.UnwrapSpConsents(json);
                     _spConsents = consents;
-                    ConsentMessenger.Broadcast<IOnConsentSpFinished>(consents);
+                    ConsentMessenger.Broadcast<T>(consents);
+                }
+                catch (JsonException exception)
+                {
+                    exception.Data["spCode"] = CallbackDeserializationErrorCode;
+                    exception.Data["callback"] = callback;
+                    ConsentMessenger.Broadcast<IOnConsentError>(exception);
                 }
                 catch (Exception e)
                 {
